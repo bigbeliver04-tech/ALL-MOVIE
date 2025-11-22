@@ -1,0 +1,42 @@
+<div class="column-layout group">
+  <h4 class="h4">
+    My Purchases
+  </h4>
+  <igx-list class="list">
+    @for (item of movieAppDataMyPurchases; track item) {
+      <igx-list-item [selected]="this.listSelectedItem1 != null && this.listSelectedItem1 === item" (click)="listSelectedItem1 = item">
+        <span igxListLine>
+          <div class="row-layout group_1">
+            <img [src]="item.MoviePoster" alt="" class="image" />
+            <div class="row-layout group_2">
+              <div class="row-layout group_3">
+                <div class="column-layout group_4">
+                  <h6 class="h6">
+                    {{ item.Name }}
+                  </h6>
+                  <a class="ig-typography__body-2 hyperlink">
+                    {{ item.Theatre }}
+                  </a>
+                </div>
+                <div class="column-layout group_5">
+                  <p class="ig-typography__body-2 text">
+                    Purchased
+                  </p>
+                  <p class="ig-typography__body-2 text_1">
+                    {{ item.Purchased }}
+                  </p>
+                </div>
+              </div>
+              <button igxButton="contained" type="button" class="button">
+                <igx-icon>
+                  cloud_download
+                </igx-icon>
+                <span>Get Tickets</span>
+              </button>
+            </div>
+          </div>
+        </span>
+      </igx-list-item>
+    }
+  </igx-list>
+</div>
