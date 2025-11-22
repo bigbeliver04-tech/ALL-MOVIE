@@ -1,29 +1,37 @@
-import { FlatCompat } from '@eslint/eslintrc';
+import js from '@eslint/js';
+import typescriptParser from '@typescript-eslint/parser';
+import tseslint from '@typescript-eslint/eslint-plugin';
+import { FlatCompat } from "@eslint/eslintrc";
 
-const compat = new FlatCompat();
+const compat = new FlatCompat({
+    recommendedConfig: js.configs.recommended
+});
 
 export default [
+  ...compat.extends('eslint:recommended', 'plugin:@typescript-eslint/recommended'),
   {
     files: ['**/*.ts', '**/*.tsx'],
     languageOptions: {
-      parser: await import('@typescript-eslint/parser'),
+      globals: {
+        browser: true,
+        es2021: true,
+        jasmine: true,
+      },
+      parser: typescriptParser,
       parserOptions: {
-        project: ['tsconfig.json'],
-        createDefaultProgram: true,
+        ecmaVersion: 12,
+        sourceType: 'module',
       },
     },
+    plugins: {
+      '@typescript-eslint': tseslint,
+    },
     rules: {
-      // Basic TypeScript linting without Angular template processing
+      '@typescript-eslint/no-inferrable-types': 'off',
+      '@typescript-eslint/no-explicit-any': 'off',
     },
   },
   {
-    files: ['**/*.html'],
-    ...compat.extends('plugin:@angular-eslint/template/recommended')[0],
-    rules: {
-      eqeqeq: 'off'
-    },
-  },
-  {
-    ignores: ['projects/**/*', '**/*.spec.ts']
-  },
+    ignores: ['dist', 'test']
+  }
 ];
